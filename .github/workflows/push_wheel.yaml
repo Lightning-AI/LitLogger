@@ -16,6 +16,7 @@ jobs:
   build-package:
     runs-on: "ubuntu-22.04"
     timeout-minutes: 10
+    environment: ${{ github.event_name == 'release' && 'release' || '' }}
     # IMPORTANT: this permission is mandatory for Trusted Publishing
     permissions:
       id-token: write
